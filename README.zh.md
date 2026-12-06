@@ -38,18 +38,18 @@
 
 | 层级 | 仓库 | 已核验的当前状态 | 证明停在哪里 |
 | --- | --- | --- | --- |
-| **01 · 人的记忆** | [**EvolveMemory**](https://github.com/2sao7sao/EvolveMemory) | 研究原型（已备 `v0.5.0` 草稿）：v2 治理写入、读取硬控制、分级使用门控、真实 24 轮 DeepSeek 宿主已合入 `main`；**263** 项单元/HTTP 测试 + **11** 组确定性套件通过 | `2026-11-18` 复跑已修复 T13「否定偏好变正支持」，但 T23 持久项目事实仍受语义复核波动影响（[#19](https://github.com/2sao7sao/EvolveMemory/issues/19)），体验验收 `U01–U08` 尚未通过（[#14](https://github.com/2sao7sao/EvolveMemory/issues/14)） |
-| **02 · 可执行知识** | [**EvolveKB**](https://github.com/2sao7sao/EvolveKB) | 本地原型（`v0.4.0` 已打标，已备 `v0.5.0` 草稿），[在线文档站](https://2sao7sao.github.io/EvolveKB/)已上线；**104** 项 pytest、**12/12** 种子评估、原文子串引用门控、实测 `0.60` 编排覆盖增益 | 首次真实语料评测（`2026-11-27`）中，朴素分块 BM25 仍优于当前仅索引摘要的 KB（recall@4 `8/9` vs `4/9`；`pass^5` `0.10` vs `0.00`）——根因追踪于 [#20](https://github.com/2sao7sao/EvolveKB/issues/20) |
-| **03 · 验证判据** | [**Lean-4-Agent-Eval**](https://github.com/2sao7sao/Lean-4-Agent-Eval) | M0–M2 离线已实现（已备 `v0.3.0` 草稿）：**70** 项 Python 测试、**55** 个分层 CSV 场景（`19/18/18` 切分）、Decimal + SQLite 双独立参考复算、**60** 个判分器反例对照、**11** 条 Lean 4 定理 | Lean 定理仅覆盖必选判定聚合语义；真实 Agent 运行、工具边界 trace 采集与真实 `.pptx` 检查属于 M3（[#1](https://github.com/2sao7sao/Lean-4-Agent-Eval/issues/1)），尚未建设 |
+| **01 · 人的记忆** | [**EvolveMemory**](https://github.com/2sao7sao/EvolveMemory) | 研究原型（[`v0.5.0`](https://github.com/2sao7sao/EvolveMemory/releases/tag/v0.5.0)，[在线文档站](https://2sao7sao.github.io/EvolveMemory/)）：v2 治理写入、读取硬控制、分级使用门控、真实 24 轮 DeepSeek 宿主已合入 `main`；**263** 项单元/HTTP 测试 + **11** 组确定性套件通过 | `2026-11-18` 复跑已修复 T13「否定偏好变正支持」，但 T23 持久项目事实仍受语义复核波动影响（[#19](https://github.com/2sao7sao/EvolveMemory/issues/19)），体验验收 `U01–U08` 尚未通过（[#14](https://github.com/2sao7sao/EvolveMemory/issues/14)） |
+| **02 · 可执行知识** | [**EvolveKB**](https://github.com/2sao7sao/EvolveKB) | 本地原型（[`v0.5.0`](https://github.com/2sao7sao/EvolveKB/releases/tag/v0.5.0)，[在线文档站](https://2sao7sao.github.io/EvolveKB/)）；**104** 项 pytest、**12/12** 种子评估、原文子串引用门控、实测 `0.60` 编排覆盖增益 | 首次真实语料评测（`2026-11-27`）中，朴素分块 BM25 仍优于当前仅索引摘要的 KB（recall@4 `8/9` vs `4/9`；`pass^5` `0.10` vs `0.00`）——根因追踪于 [#20](https://github.com/2sao7sao/EvolveKB/issues/20) |
+| **03 · 验证判据** | [**Lean-4-Agent-Eval**](https://github.com/2sao7sao/Lean-4-Agent-Eval) | M0–M2 离线已实现（[`v0.3.0`](https://github.com/2sao7sao/Lean-4-Agent-Eval/releases/tag/v0.3.0)，[在线文档站](https://2sao7sao.github.io/Lean-4-Agent-Eval/)）：**70** 项 Python 测试、**55** 个分层 CSV 场景（`19/18/18` 切分）、Decimal + SQLite 双独立参考复算、**60** 个判分器反例对照、**11** 条 Lean 4 定理 | Lean 定理仅覆盖必选判定聚合语义；真实 Agent 运行、工具边界 trace 采集与真实 `.pptx` 检查属于 M3（[#1](https://github.com/2sao7sao/Lean-4-Agent-Eval/issues/1)），尚未建设 |
 
 ### 分层速览
 
 - **01 · EvolveMemory —— 会自我修正的记忆：** 写入经规则/模型提取、极性与留存策略及语义复核后落库；读取经作用域硬控制与使用门控（直接引用、风格约束、追问线索、隐藏约束、澄清、抑制）后才允许进入 prompt。**检索不等于使用。**
-  [仓库](https://github.com/2sao7sao/EvolveMemory) · [24 轮真机实测结果](https://github.com/2sao7sao/EvolveMemory/blob/main/docs/live-evaluation-results.md) · [运行时参考（中文）](https://github.com/2sao7sao/EvolveMemory/blob/main/docs/runtime-reference.zh-CN.md)
+  [仓库](https://github.com/2sao7sao/EvolveMemory) · [在线文档站](https://2sao7sao.github.io/EvolveMemory/) · [24 轮真机实测结果](https://github.com/2sao7sao/EvolveMemory/blob/main/docs/live-evaluation-results.md) · [Release v0.5.0](https://github.com/2sao7sao/EvolveMemory/releases/tag/v0.5.0)
 - **02 · EvolveKB —— 可执行的知识，而不只是被检索的片段：** 把制度、SOP 与手册编译为带原文引用的 claim、usage playbook 与 `SKILL.md` 过程并保留步骤级 trace；知识更新以带影响范围、门控校验与回滚路径的 proposal 进入审查。
-  [仓库](https://github.com/2sao7sao/EvolveKB) · [在线文档站](https://2sao7sao.github.io/EvolveKB/) · [2026-11-27 真实语料评审](https://github.com/2sao7sao/EvolveKB/blob/main/docs/code-review-2026-11-27.md) · [Release v0.4.0](https://github.com/2sao7sao/EvolveKB/releases/tag/v0.4.0)
+  [仓库](https://github.com/2sao7sao/EvolveKB) · [在线文档站](https://2sao7sao.github.io/EvolveKB/) · [2026-11-27 真实语料评审](https://github.com/2sao7sao/EvolveKB/blob/main/docs/code-review-2026-11-27.md) · [Release v0.5.0](https://github.com/2sao7sao/EvolveKB/releases/tag/v0.5.0)
 - **03 · Lean-4-Agent-Eval —— 把模糊验收变成可核对的合同：** 从简短沟通澄清并生成绑定哈希摘要的验收合同，构建防泄漏分层评估集与双独立复算基线，并用 Lean 4 核对必选判定组合规则，防止 `UNKNOWN` 或缺失回执静默混过验收。
-  [仓库](https://github.com/2sao7sao/Lean-4-Agent-Eval) · [评估合同规范](https://github.com/2sao7sao/Lean-4-Agent-Eval/blob/main/docs/evaluation-contract.md) · [验证边界说明](https://github.com/2sao7sao/Lean-4-Agent-Eval/blob/main/docs/verification-boundary.md)
+  [仓库](https://github.com/2sao7sao/Lean-4-Agent-Eval) · [在线文档站](https://2sao7sao.github.io/Lean-4-Agent-Eval/) · [验证边界说明](https://github.com/2sao7sao/Lean-4-Agent-Eval/blob/main/docs/verification-boundary.md) · [Release v0.3.0](https://github.com/2sao7sao/Lean-4-Agent-Eval/releases/tag/v0.3.0)
 
 ---
 
@@ -112,7 +112,7 @@
 
 各仓库横幅与卡片中的薄荷围巾小企鹅（**童童 / Tongtong**）来自我的私有个人设计系统仓库（`7sao-design`）：同一套角色母版在开发者侧采用这套深墨证据配色，在陪伴型产品侧采用温暖绘本界面规范与自动化浏览器／音频验收。
 
-- **在线文档站：** [2sao7sao.github.io/EvolveKB](https://2sao7sao.github.io/EvolveKB/)
+- **在线文档站：** [EvolveMemory](https://2sao7sao.github.io/EvolveMemory/) · [EvolveKB](https://2sao7sao.github.io/EvolveKB/) · [Lean-4-Agent-Eval](https://2sao7sao.github.io/Lean-4-Agent-Eval/)
 - **交流方式：** 请在对应主题的仓库提交 Issue；我只在 Issue 中集中回复。
 
 <p align="center">
